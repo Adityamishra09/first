@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Emulous Learning — Official YouTube Channel</title>
+  <meta name="description" content="Emulous Learning: tutorials on JavaScript, React, Express, and machine learning—crisp, practical, and beginner‑friendly." />
+  <meta name="theme-color" content="#0ea5e9" />
+
+  <!-- Favicon (optional) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='24' fill='%230ea5e9'/%3E%3Cpath d='M36 42h56v10H36zM36 60h56v10H36zM36 78h36v10H36z' fill='white'/%3E%3C/svg%3E" />
+
+  <style>
+    /* =====================
+       CSS Variables & Reset
+       ===================== */
+    :root{
+      --bg: #0b1220;
+      --panel: #0f172a;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --brand: #0ea5e9; /* sky-500 */
+      --brand-2: #22d3ee; /* cyan-400 */
+      --accent: #38bdf8; /* sky-400 */
+      --ring: rgba(14,165,233,.35);
+      --card: #0b132b;
+      --shadow: 0 10px 30px rgba(2,8,23,.35);
+    }
+    *{ box-sizing: border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 80% -10%, rgba(56,189,248,.15), transparent),
+                  radial-gradient(1000px 600px at -10% 10%, rgba(34,211,238,.12), transparent),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.6;
+      overflow-x:hidden;
+    }
+    a{ color:inherit; text-decoration:none; }
+    img{ max-width:100%; display:block; }
+    button{ font:inherit; cursor:pointer; }
+
+    /* ====== Layout ====== */
+    .container{ width:min(1100px, 92%); margin-inline:auto; }
+
+    header{
+      position:sticky; top:0; z-index:30;
+      backdrop-filter: saturate(130%) blur(8px);
+      background: linear-gradient(180deg, rgba(2,6,23,.85), rgba(2,6,23,.55));
+      border-bottom: 1px solid rgba(148,163,184,.12);
+    }
+    .nav{ display:flex; align-items:center; justify-content:space-between; padding:14px 0; }
+    .brand{ display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px; }
+    .logo{
+      width:38px; height:38px; border-radius:12px;
+      background: conic-gradient(from 120deg, var(--brand), var(--brand-2), var(--accent));
+      box-shadow: 0 0 0 3px rgba(14,165,233,.15), 0 6px 18px rgba(14,165,233,.35);
+    }
+    .nav a{ color: var(--muted); font-weight:600; margin-left:20px; }
+    .nav a.active{ color: var(--text); }
+
+    .cta{ display:flex; align-items:center; gap:12px; }
+    .btn{
+      border:1px solid rgba(148,163,184,.18);
+      background: linear-gradient(180deg, rgba(148,163,184,.12), rgba(148,163,184,.06));
+      color:var(--text); padding:10px 16px; border-radius:14px; transition: .25s ease;
+      box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 10px 30px rgba(2,8,23,.25);
+    }
+    .btn:hover{ transform: translateY(-1px); border-color: rgba(148,163,184,.35); }
+    .btn.primary{
+      border:none; color:#02101f; font-weight:800;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      box-shadow: 0 10px 25px rgba(14,165,233,.45);
+    }
+
+    /* ====== Hero ====== */
+    .hero{ position:relative; padding:70px 0 40px; overflow:hidden; }
+    .hero-grid{ display:grid; grid-template-columns: 1.2fr 1fr; gap:36px; align-items:center; }
+    .title{ font-size: clamp(2rem, 4.6vw, 3.5rem); line-height:1.1; margin:0 0 10px; letter-spacing:.2px; }
+    .subtitle{ color:var(--muted); font-size: clamp(1rem, 1.8vw, 1.15rem); }
+
+    .hero-badges{ display:flex; gap:12px; flex-wrap:wrap; margin:18px 0 28px; }
+    .pill{ padding:8px 12px; border-radius:999px; border:1px solid rgba(148,163,184,.22); color:#cbd5e1; font-weight:600; background: rgba(2,6,23,.4); }
+
+    .stats{ display:flex; gap:16px; flex-wrap:wrap; margin-top:24px; }
+    .stat{ background: linear-gradient(180deg, rgba(56,189,248,.15), rgba(2,6,23,0)); border:1px solid rgba(56,189,248,.3);
+           padding:12px 14px; border-radius:14px; min-width: 160px; box-shadow: var(--shadow); }
+    .stat .k{ font-size:1.6rem; font-weight:800; }
+    .stat .k small{ font-size:.85rem; color: var(--muted); font-weight:600; }
+
+    .hero-art{
+      position:relative; aspect-ratio: 4/3; border-radius:22px; overflow:hidden; border:1px solid rgba(148,163,184,.15);
+      background: radial-gradient(60% 50% at 40% 30%, rgba(56,189,248,.2), transparent),
+                  linear-gradient(180deg, rgba(15,23,42,.6), rgba(15,23,42,.2));
+      box-shadow: 0 20px 60px rgba(2,8,23,.55), inset 0 0 80px rgba(14,165,233,.08);
+      display:grid; place-items:center; isolation:isolate;
+    }
+    .floating-badge{ position:absolute; inset:auto auto 18px 18px; background:#06101e; border:1px solid rgba(56,189,248,.4); border-radius:14px; padding:10px 12px; font-weight:700; box-shadow: var(--shadow); }
+
+    /* Blob animation */
+    .blob{
+      position:absolute; inset:auto -120px -160px auto; width:520px; height:520px; border-radius: 50%; filter: blur(40px); opacity:.55;
+      background: radial-gradient(circle at 30% 30%, var(--brand), transparent 60%),
+                  radial-gradient(circle at 70% 60%, var(--brand-2), transparent 50%),
+                  radial-gradient(circle at 50% 50%, var(--accent), transparent 55%);
+      animation: floaty 14s ease-in-out infinite alternate;
+    }
+    @keyframes floaty {
+      0%{ transform: translate(0,0) scale(1); }
+      100%{ transform: translate(-30px,-30px) scale(1.08); }
+    }
+
+    /* ====== Sections ====== */
+    section{ padding: 70px 0; position:relative; }
+    .section-title{ font-size: clamp(1.4rem, 2.6vw, 2rem); margin:0 0 16px; }
+    .section-desc{ color:var(--muted); margin-bottom:28px; }
+
+    .grid{
+      display:grid; gap:18px; 
+      grid-template-columns: repeat(12, 1fr);
+    }
+    .col-4{ grid-column: span 4; }
+    .col-6{ grid-column: span 6; }
+    .col-12{ grid-column: span 12; }
+
+    /* Cards */
+    .card{
+      background: linear-gradient(180deg, rgba(148,163,184,.08), rgba(148,163,184,.04));
+      border: 1px solid rgba(148,163,184,.18);
+      border-radius: 18px; padding:16px; transition:.25s ease; box-shadow: var(--shadow);
+    }
+    .card:hover{ transform: translateY(-4px); border-color: rgba(148,163,184,.35); }
+
+    /* Video Card */
+    .video{
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .thumb{ position:relative; overflow:hidden; border-radius:14px; aspect-ratio:16/9; background:#0a0f1a; }
+    .thumb img{ width:100%; height:100%; object-fit:cover; transition: transform .5s ease; }
+    .thumb:after{ content:""; position:absolute; inset:0; background: radial-gradient(100% 70% at 50% 50%, transparent, rgba(2,6,23,.6)); transition: opacity .35s ease; }
+    .thumb:hover img{ transform: scale(1.06); }
+    .thumb:hover:after{ opacity:.25; }
+    .video h4{ margin:4px 0 0; font-size:1rem; }
+    .meta{ color:var(--muted); font-size:.9rem; }
+
+    /* Playlist */
+    .playlist{ display:flex; gap:12px; align-items:center; }
+    .playlist .icon{ width:44px; height:44px; border-radius:12px; display:grid; place-items:center; background: rgba(56,189,248,.15); border:1px solid rgba(56,189,248,.35); }
+
+    /* Newsletter */
+    .newsletter{ display:flex; gap:10px; flex-wrap:wrap; }
+    .input{ flex:1; min-width:240px; padding:12px 14px; border-radius:14px; border:1px solid rgba(148,163,184,.25); background:#0a1322; color:var(--text); }
+
+    /* Footer */
+    footer{ padding: 40px 0 70px; color: var(--muted); border-top:1px solid rgba(148,163,184,.12); background: linear-gradient(180deg, rgba(2,6,23,.3), rgba(2,6,23,.6)); }
+
+    /* ====== Utilities ====== */
+    .hide{ display:none; }
+    .flex{ display:flex; gap:12px; align-items:center; }
+    .center{ text-align:center; }
+
+    /* ====== Responsive ====== */
+    @media (max-width: 900px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .stats{ gap:12px; }
+      .col-4{ grid-column: span 6; }
+      .col-6{ grid-column: span 12; }
+    }
+    @media (max-width: 640px){
+      .nav a{ display:none; }
+      .col-4{ grid-column: span 12; }
+      .cta{ gap:8px; }
+    }
+
+    /* ====== Light Theme ====== */
+    .light{
+      --bg:#f8fafc; --panel:#ffffff; --text:#0f172a; --muted:#475569;
+      --card:#ffffff; --shadow: 0 10px 30px rgba(2,8,23,.08);
+      background: radial-gradient(1200px 800px at 80% -10%, rgba(14,165,233,.12), transparent),
+                  radial-gradient(1000px 600px at -10% 10%, rgba(34,211,238,.12), transparent),
+                  var(--bg);
+    }
+  </style>
+</head>
+<body>
+  <!-- ===================== HEADER ===================== -->
+  <header>
+    <div class="container nav">
+      <div class="brand" aria-label="Emulous Learning">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Emulous <span style="color:var(--brand-2);">Learning</span></span>
+      </div>
+      <nav>
+        <a href="#videos" class="active">Videos</a>
+        <a href="#playlists">Playlists</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="cta">
+        <button id="themeToggle" class="btn" aria-label="Toggle theme">🌗 Theme</button>
+        <a class="btn primary" href="#subscribe" id="subscribeTop" target="_blank" rel="noopener">Subscribe</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <h1 class="title">Level up your dev skills with <span style="background:linear-gradient(135deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent;">Emulous Learning</span>.</h1>
+        <p class="subtitle">Short, practical tutorials on JavaScript, React, Express, and ML. New videos every week—no fluff, only building.</p>
+
+        <div class="hero-badges">
+          <span class="pill">#JavaScript</span>
+          <span class="pill">#React</span>
+          <span class="pill">#Express</span>
+          <span class="pill">#MachineLearning</span>
+        </div>
+
+        <div class="cta">
+          <!-- TODO: Replace with your actual channel link -->
+          <a class="btn primary" href="https://www.youtube.com/" target="_blank" rel="noopener">▶️ Subscribe on YouTube</a>
+          <a class="btn" href="#videos">See latest videos</a>
+        </div>
+
+        <div class="stats" aria-label="Channel statistics (mock)">
+          <div class="stat">
+            <div class="k" id="subsCount">12.3k</div>
+            <div class="meta">Subscribers</div>
+          </div>
+          <div class="stat">
+            <div class="k" id="viewsCount">1.4M</div>
+            <div class="meta">Total Views</div>
+          </div>
+          <div class="stat">
+            <div class="k" id="videosCount">210</div>
+            <div class="meta">Videos</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <svg width="100%" height="100%" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity=".9"/>
+              <stop offset="100%" stop-color="#22d3ee" stop-opacity=".9"/>
+            </linearGradient>
+          </defs>
+          <g>
+            <rect x="80" y="80" width="640" height="360" rx="22" fill="url(#g1)" opacity=".18"/>
+            <rect x="100" y="100" width="600" height="320" rx="18" fill="#0b1220"/>
+            <polygon points="320,250 320,370 460,310" fill="#e11d48" opacity=".9"/>
+          </g>
+        </svg>
+        <div class="floating-badge">🔥 New Series: React + Express</div>
+        <div class="blob" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VIDEOS ===================== -->
+  <section id="videos">
+    <div class="container">
+      <h2 class="section-title">Latest videos</h2>
+      <p class="section-desc">Hand-picked uploads to get you productive fast. Hover to preview thumbnails—click to watch on YouTube.</p>
+      <div class="grid">
+        <!-- 6 sample video cards (replace links + thumbnails) -->
+        <article class="card video col-4 reveal">
+          <a class="thumb" href="https://www.youtube.com/" target="_blank" rel="noopener">
+            <img alt="React Hook Form in 10 minutes" src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop"/>
+          </a>
+          <h4>React Hook Form in 10 minutes</h4>
+          <div class="meta">11:24 • 2 days ago • 48k views</div>
+        </article>
+
+        <article class="card video col-4 reveal">
+          <a class="thumb" href="https://www.youtube.com/" target="_blank" rel="noopener">
+            <img alt="Express JS Crash Course" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop"/>
+          </a>
+          <h4>Express.js Crash Course (2025)</h4>
+          <div class="meta">27:18 • 1 week ago • 82k views</div>
+        </article>
+
+        <article class="card video col-4 reveal">
+          <a class="thumb" href="https://www.youtube.com/" target="_blank" rel="noopener">
+            <img alt="JavaScript Arrays Deep Dive" src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1200&auto=format&fit=crop"/>
+          </a>
+          <h4>JavaScript Arrays — Deep Dive</h4>
+          <div class="meta">19:40 • 2 weeks ago • 63k views</div>
+        </article>
+
+        <article class="card video col-4 reveal">
+          <a class="thumb" href="https://www.youtube.com/" target="_blank" rel="noopener">
+            <img alt="Machine Learning Roadmap" src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=1200&auto=format&fit=crop"/>
+          </a>
+          <h4>Machine Learning Roadmap 2025</h4>
+          <div class="meta">14:03 • 3 weeks ago • 51k views</div>
+        </article>
+
+        <article class="card video col-4 reveal">
+          <a class="thumb" href="https://www.youtube.com/" target="_blank" rel="noopener">
+            <img alt="React Todo App" src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200&auto=format&fit=crop"/>
+          </a>
+          <h4>Build a React Todo App (Best Practices)</h4>
+          <div class="meta">22:08 • 1 month ago • 120k views</div>
+        </article>
+
+        <article class="card video col-4 reveal">
+          <a class="thumb" href="https://www.youtube.com/" target="_blank" rel="noopener">
+            <img alt="Deploy Express to Render" src="https://images.unsplash.com/photo-1593720213428-28a5b9e94613?q=80&w=1200&auto=format&fit=crop"/>
+          </a>
+          <h4>Deploy Express API to Render (Free)</h4>
+          <div class="meta">9:52 • 1 month ago • 34k views</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== PLAYLISTS ===================== -->
+  <section id="playlists">
+    <div class="container">
+      <h2 class="section-title">Structured playlists</h2>
+      <p class="section-desc">Follow curated series to learn step-by-step with projects, quizzes, and challenges.</p>
+      <div class="grid">
+        <article class="card col-6 reveal">
+          <div class="playlist">
+            <div class="icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="5" width="14" height="2" rx="1" fill="#38bdf8"/>
+                <rect x="3" y="11" width="14" height="2" rx="1" fill="#38bdf8"/>
+                <circle cx="19" cy="12" r="3" stroke="#22d3ee" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <h3>React for Beginners → Advanced</h3>
+              <p class="meta">40 videos • projects • hooks • state mgmt • performance</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card col-6 reveal">
+          <div class="playlist">
+            <div class="icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 6h16v4H4z" fill="#38bdf8"/>
+                <path d="M4 14h10v4H4z" fill="#22d3ee"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Express & REST APIs</h3>
+              <p class="meta">25 videos • CRUD • auth • deployment • best practices</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card col-6 reveal">
+          <div class="playlist">
+            <div class="icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="5" width="18" height="14" rx="3" stroke="#38bdf8" stroke-width="2"/>
+                <path d="M9 12l3 2 3-2" stroke="#22d3ee" stroke-width="2" fill="none"/>
+              </svg>
+            </div>
+            <div>
+              <h3>JavaScript Essentials</h3>
+              <p class="meta">30 videos • fundamentals to advanced patterns</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card col-6 reveal">
+          <div class="playlist">
+            <div class="icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="8" stroke="#22d3ee" stroke-width="2"/>
+                <path d="M8 12h8M12 8v8" stroke="#38bdf8" stroke-width="2"/>
+              </svg>
+            </div>
+            <div>
+              <h3>Machine Learning Basics</h3>
+              <p class="meta">20 videos • regression • probability • stats • viz</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ABOUT ===================== -->
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About Emulous Learning</h2>
+      <p class="section-desc">We make crystal‑clear coding videos in Hinglish. If you like human‑style explanations and project‑first learning, you’re at the right place.</p>
+      <div class="grid">
+        <div class="card col-6 reveal">
+          <h3>What you’ll learn</h3>
+          <ul>
+            <li>Build full‑stack apps with React + Express</li>
+            <li>Master JS fundamentals (arrays, objects, async)</li>
+            <li>Understand ML intuitively: regression to viz</li>
+            <li>Write clean code with real‑world patterns</li>
+          </ul>
+        </div>
+        <div class="card col-6 reveal">
+          <h3>Why subscribe?</h3>
+          <ul>
+            <li>Concise videos with practical demos</li>
+            <li>Downloadable notes & starter repos</li>
+            <li>Weekly uploads & community Q&A</li>
+            <li>Beginner‑friendly + advanced tips</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONTACT ===================== -->
+  <section id="contact">
+    <div class="container">
+      <h2 class="section-title">Stay in the loop</h2>
+      <p class="section-desc">Get video drops, code snippets, and challenges directly in your inbox.</p>
+      <div class="card reveal">
+        <form class="newsletter" id="newsletterForm">
+          <input class="input" type="email" id="email" placeholder="Enter your email" required />
+          <button class="btn primary" type="submit">Subscribe</button>
+          <p id="thanks" class="hide">Thanks! Please check your inbox for confirmation. 🎉</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <div class="container flex" style="justify-content:space-between;">
+      <div>© <span id="year"></span> Emulous Learning</div>
+      <div class="flex" style="gap:16px;">
+        <a href="#" aria-label="YouTube">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M23.5 6.2a4 4 0 0 0-2.8-2.8C18.9 3 12 3 12 3s-6.9 0-8.7.4A4 4 0 0 0 .5 6.2 41.6 41.6 0 0 0 0 12a41.6 41.6 0 0 0 .5 5.8 4 4 0 0 0 2.8 2.8C5.1 21 12 21 12 21s6.9 0 8.7-.4a4 4 0 0 0 2.8-2.8A41.6 41.6 0 0 0 24 12a41.6 41.6 0 0 0-.5-5.8ZM9.6 15.5v-7l6 3.5-6 3.5Z"/></svg>
+        </a>
+        <a href="#" aria-label="Twitter/X">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M18.9 2H22l-7 8.1 8.3 11.2H16l-5.1-6.7L4.9 21.3H1.8l7.5-8.7L1.4 2h6.5l4.6 6.1L18.9 2Zm-2.1 18.3h2.1L7.3 4.6H5.1l11.7 15.7Z"/></svg>
+        </a>
+        <a href="#" aria-label="GitHub">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.2.8-.6V21c-3.3.7-4-1.6-4-1.6-.5-1.3-1.2-1.6-1.2-1.6-1-.7.1-.7.1-.7 1.1.1 1.6 1.1 1.6 1.1 1 .1.8-.7 1.7-1 .1-.7.4-1 .7-1.2-2.6-.3-5.2-1.3-5.2-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.3 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6.2 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.7.3 3 .1 3.3.8.9 1.3 1.9 1.3 3.2 0 4.6-2.7 5.6-5.3 5.9.4.3.8 1 .8 2.2v3.2c0 .4.3.7.9.6A12 12 0 0 0 12 .5Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <script>
+    // Smooth scroll for in-page anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const href = a.getAttribute('href');
+        if(href.length > 1){
+          e.preventDefault();
+          document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // Theme toggle (persist to localStorage)
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('theme');
+    if(saved === 'light'){ document.body.classList.add('light'); }
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      localStorage.setItem('theme', document.body.classList.contains('light') ? 'light' : 'dark');
+    });
+
+    // Fake animated counters for stats (pleasant micro‑animation)
+    function animateNumber(el, target, duration=1400){
+      const isK = /k$/i.test(target), isM = /m$/i.test(target);
+      let t = 0, start = 0, end = parseFloat(target);
+      if(isK) end *= 1000; if(isM) end *= 1000000;
+      const step = 1000/60, steps = Math.ceil(duration/step);
+      const inc = (end-start)/steps;
+      const timer = setInterval(()=>{
+        t++; start += inc;
+        const val = start >= end ? end : start;
+        const pretty = val >= 1e6 ? (val/1e6).toFixed(1)+"M" : val >= 1e3 ? (val/1e3).toFixed(1)+"k" : Math.round(val);
+        el.textContent = pretty;
+        if(t >= steps){ clearInterval(timer); el.textContent = target; }
+      }, step);
+    }
+    animateNumber(document.getElementById('subsCount'), '12.3k');
+    animateNumber(document.getElementById('viewsCount'), '1.4M');
+    animateNumber(document.getElementById('videosCount'), '210');
+
+    // IntersectionObserver reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('in'); }
+      });
+    }, { threshold: .2 });
+    document.querySelectorAll('.reveal').forEach(el=>{
+      el.style.opacity = 0; el.style.transform = 'translateY(14px)';
+      el.style.transition = 'opacity .6s ease, transform .6s ease'; io.observe(el);
+    });
+    const style = document.createElement('style');
+    style.textContent = `.reveal.in{opacity:1 !important; transform:translateY(0) !important;}`;
+    document.head.appendChild(style);
+
+    // Newsletter form (demo only)
+    const form = document.getElementById('newsletterForm');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      form.querySelector('#thanks').classList.remove('hide');
+      form.reset();
+    });
+
+    // Set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Optional: set your YouTube channel subscribe link
+    const subscribeTop = document.getElementById('subscribeTop');
+    // subscribeTop.href = 'https://www.youtube.com/@YOUR_CHANNEL_HANDLE';
+  </script>
+</body>
+</html>
